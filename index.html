@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المصحف</title>
+<style>
+body{
+font-family:Tahoma;
+background:#ffffff;
+text-align:center;
+margin:0;
+padding:20px;
+}
+h1{
+color:#0B3D2E;
+}
+button{
+background:#145A32;
+color:white;
+border:none;
+padding:12px;
+margin:5px;
+border-radius:8px;
+font-size:16px;
+width:90%;
+}
+#content{
+margin-top:20px;
+font-size:22px;
+line-height:2;
+}
+</style>
+</head>
+<body>
+
+<h1>المصحف الشريف</h1>
+
+<button onclick="loadSurah(1)">سورة الفاتحة</button>
+<button onclick="loadSurah(2)">سورة البقرة</button>
+<button onclick="loadSurah(3)">سورة آل عمران</button>
+
+<div id="content"></div>
+
+<script>
+function loadSurah(num){
+fetch("https://api.alquran.cloud/v1/surah/"+num+"/ar.alafasy")
+.then(res=>res.json())
+.then(data=>{
+let text="";
+data.data.ayahs.forEach(a=>{
+text+=a.text+" ("+a.numberInSurah+") ";
+});
+document.getElementById("content").innerHTML=text;
+});
+}
+</script>
+
+</body>
+</html>
